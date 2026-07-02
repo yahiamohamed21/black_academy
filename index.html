@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Black Academy | Elite Youth Football Training</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;family=Anybody:wght@400;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#121414",
+                        "tertiary-container": "#767575",
+                        "surface-bright": "#38393a",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#930002",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "surface-container-highest": "#333535",
+                        "inverse-primary": "#c00003",
+                        "on-tertiary-container": "#fbfeff",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "surface-container-lowest": "#0c0f0f",
+                        "surface-variant": "#333535",
+                        "surface": "#121414",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "error-container": "#93000a",
+                        "secondary": "#c6c6c6",
+                        "surface-dim": "#121414",
+                        "on-secondary-container": "#b5b5b5",
+                        "inverse-on-surface": "#2f3131",
+                        "on-primary-fixed": "#410000",
+                        "on-primary": "#690001",
+                        "inverse-surface": "#e2e2e2",
+                        "on-surface-variant": "#e7bdb6",
+                        "surface-container": "#1e2020",
+                        "on-primary-container": "#fffeff",
+                        "outline": "#ae8882",
+                        "on-surface": "#e2e2e2",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "primary-container": "#e62117",
+                        "on-secondary-fixed-variant": "#474747",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#e4e2e1",
+                        "secondary-container": "#474747",
+                        "surface-tint": "#ffb4a8",
+                        "primary": "#ffb4a8",
+                        "on-background": "#e2e2e2",
+                        "outline-variant": "#5e3f3b",
+                        "tertiary": "#c8c6c5",
+                        "primary-fixed": "#ffdad5",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "secondary-fixed": "#e2e2e2",
+                        "error": "#ffb4ab",
+                        "on-tertiary": "#303030",
+                        "surface-container-high": "#282a2b",
+                        "on-secondary": "#303030",
+                        "surface-container-low": "#1a1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "24px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "margin-mobile": "20px",
+                        "xl": "64px",
+                        "lg": "40px",
+                        "base": "8px",
+                        "margin-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Lexend"],
+                        "headline-lg": ["Anybody"],
+                        "label-sm": ["Lexend"],
+                        "display-lg": ["Anybody"],
+                        "headline-lg-mobile": ["Anybody"],
+                        "title-md": ["Anybody"],
+                        "body-lg": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "title-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .speed-line {
+            background: linear-gradient(105deg, transparent 40%, rgba(230, 33, 23, 0.1) 41%, rgba(230, 33, 23, 0.1) 45%, transparent 46%);
+        }
+
+        .action-gradient {
+            background: linear-gradient(135deg, #e62117 0%, #930002 100%);
+        }
+
+        .pitch-grid {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .stadium-glow {
+            box-shadow: 0 0 100px 20px rgba(230, 33, 23, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(43, 43, 43, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .asymmetric-skew {
+            transform: skewY(-2deg);
+        }
+
+        .asymmetric-skew>* {
+            transform: skewY(2deg);
+        }
+
+        .circular-chart {
+            display: block;
+            margin: 10px auto;
+            max-width: 80%;
+            max-height: 250px;
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: #333535;
+            stroke-width: 3.8;
+        }
+
+        .circle {
+            fill: none;
+            stroke-width: 2.8;
+            stroke-linecap: round;
+            animation: progress 1s ease-out forwards;
+        }
+
+        @keyframes progress {
+            0% {
+                stroke-dasharray: 0 100;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+    <!-- TopAppBar -->
+    <header
+        class="bg-background dark:bg-background flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-full mx-auto fixed top-0 z-[100] shadow-sm border-b border-outline-variant/30">
+        <div class="flex items-center gap-4">
+            <img alt="Black Academy Logo" class="h-10 md:h-12 w-auto object-contain rounded-xl drop-shadow-lg"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUVcnc-v6HDM9xb_Ru_D0qHVrax5tMonnNe8_DXYcMg-Q8IWIAkg8PrLtpwNAM7gQEwinH9IVLoK8TiZCtbMfm3nQxILF6zD6B84uQAJnKMXj6i0M2ZwKheu_bII5NLmMRTBEoeh5_o3RgYY6O8CBdR4pYZrBONqpUKOipnxRdzDYSbcrpA2H-vGuff_NXSVcrFbR4ZrcYJXBU9IZaqSCAFMOiMLJCL3z_22zrK_aAeLplBRECxGahOGa2_gh6ZdvUFOw1st6cbCk" />
+            <span
+                class="text-title-md font-headline-lg uppercase tracking-tighter text-on-background dark:text-on-background hidden md:block">Black
+                Academy</span>
+        </div>
+        <nav class="hidden lg:flex items-center gap-base">
+            <a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-sm text-label-sm"
+                href="#">Home</a>
+            <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors px-4 font-label-sm text-label-sm"
+                href="#programs">Programs</a>
+            <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors px-4 font-label-sm text-label-sm"
+                href="#coaches">Coaches</a>
+            <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors px-4 font-label-sm text-label-sm"
+                href="#progress">Player Progress</a>
+            <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors px-4 font-label-sm text-label-sm"
+                href="#gallery">Gallery</a>
+            <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors px-4 font-label-sm text-label-sm"
+                href="#contact">Contact</a>
+        </nav>
+        <div class="flex items-center gap-md">
+            <button class="hidden md:flex items-center text-on-surface hover:text-primary transition-colors">
+                <span class="material-symbols-outlined mr-2">login</span>
+                <span class="font-label-sm text-label-sm">Parent Login</span>
+            </button>
+            <button
+                class="action-gradient text-on-primary-container px-6 py-2 rounded-full font-label-sm text-label-sm font-bold hover:scale-105 active:scale-95 transition-all">Join
+                Now</button>
+            <span class="material-symbols-outlined text-on-surface cursor-pointer md:hidden">menu</span>
+        </div>
+    </header>
+    <main class="mt-20">
+        <!-- Hero Section -->
+        <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-xl">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(230,33,23,0.15),transparent_70%)]">
+            </div>
+            <div class="absolute top-0 right-0 w-1/2 h-full speed-line opacity-30"></div>
+            <div class="container mx-auto px-margin-mobile md:px-margin-desktop relative z-10 text-center">
+                <div
+                    class="inline-flex items-center gap-2 bg-surface-container-highest/50 border border-outline-variant/30 px-4 py-1.5 rounded-full mb-8 hover:bg-surface-container-highest transition-colors cursor-default">
+                    <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                    <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary">CEO: Samir
+                        Mostafa</span>
+                </div>
+                <h1 class="font-display-lg text-[40px] md:text-display-lg leading-tight mb-6 max-w-4xl mx-auto">
+                    Train Like a <span class="text-primary-container">Champion</span> at Black Academy
+                </h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10">
+                    Professional football training for kids with real-time performance tracking and skill development
+                    metrics for parents.
+                </p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-md">
+                    <button
+                        class="action-gradient text-white w-full md:w-auto px-10 py-4 rounded-xl font-headline-lg text-[18px] hover:shadow-[0_0_30px_rgba(230,33,23,0.4)] transition-all">Join
+                        the Academy</button>
+                    <button
+                        class="bg-surface-container-highest text-on-surface w-full md:w-auto px-10 py-4 rounded-xl font-headline-lg text-[18px] border border-outline-variant/50 hover:bg-surface-variant transition-all">Book
+                        a Free Trial</button>
+                </div>
+            </div>
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+                <span class="material-symbols-outlined text-primary text-4xl">keyboard_double_arrow_down</span>
+            </div>
+        </section>
+        <!-- Stats Section -->
+        <section class="bg-primary-container py-lg">
+            <div
+                class="container mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-2 md:grid-cols-5 gap-md text-center text-on-primary-container">
+                <div>
+                    <div class="font-display-lg text-headline-lg md:text-display-lg">500+</div>
+                    <div class="font-label-sm text-label-sm uppercase opacity-80">Players</div>
+                </div>
+                <div>
+                    <div class="font-display-lg text-headline-lg md:text-display-lg">2000+</div>
+                    <div class="font-label-sm text-label-sm uppercase opacity-80">Sessions</div>
+                </div>
+                <div>
+                    <div class="font-display-lg text-headline-lg md:text-display-lg">4</div>
+                    <div class="font-label-sm text-label-sm uppercase opacity-80">Age Groups</div>
+                </div>
+                <div>
+                    <div class="font-display-lg text-headline-lg md:text-display-lg">10+</div>
+                    <div class="font-label-sm text-label-sm uppercase opacity-80">Years</div>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <div class="font-display-lg text-headline-lg md:text-display-lg">98%</div>
+                    <div class="font-label-sm text-label-sm uppercase opacity-80">Satisfaction</div>
+                </div>
+            </div>
+        </section>
+        <!-- About Section -->
+        <section class="bg-white py-xl text-background">
+            <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-xl gap-md">
+                    <div class="max-w-2xl">
+                        <span
+                            class="text-primary font-bold font-label-sm text-label-sm uppercase tracking-widest block mb-4">The
+                            Foundation</span>
+                        <h2 class="font-display-lg text-headline-lg md:text-display-lg text-background leading-tight">
+                            Elevating Youth Football to Professional Standards</h2>
+                    </div>
+                    <p class="max-w-md text-on-secondary-fixed text-body-lg">Founded by Samir Mostafa, we provide a
+                        disciplined yet nurturing environment where talent meets hard work.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-md">
+                    <!-- Value Cards -->
+                    <div
+                        class="p-8 bg-surface-container-lowest rounded-xl border border-secondary/20 hover:border-primary-container/30 transition-all group text-white">
+                        <span
+                            class="material-symbols-outlined text-primary-container text-4xl mb-6">sports_soccer</span>
+                        <h3 class="font-title-md text-title-md mb-3">Elite Coaching</h3>
+                        <p class="text-gray-400 font-body-md">UEFA licensed professionals dedicated to player growth.
+                        </p>
+                    </div>
+                    <div
+                        class="p-8 bg-surface-container-lowest rounded-xl border border-secondary/20 hover:border-primary-container/30 transition-all group text-white">
+                        <span class="material-symbols-outlined text-primary-container text-4xl mb-6">security</span>
+                        <h3 class="font-title-md text-title-md mb-3">Safe Space</h3>
+                        <p class="text-gray-400 font-body-md">A protective environment focusing on physical and mental
+                            well-being.</p>
+                    </div>
+                    <div
+                        class="p-8 bg-surface-container-lowest rounded-xl border border-secondary/20 hover:border-primary-container/30 transition-all group text-white">
+                        <span class="material-symbols-outlined text-primary-container text-4xl mb-6">trending_up</span>
+                        <h3 class="font-title-md text-title-md mb-3">Modern Analytics</h3>
+                        <p class="text-gray-400 font-body-md">Data-driven feedback for every player after every session.
+                        </p>
+                    </div>
+                    <div
+                        class="p-8 bg-surface-container-lowest rounded-xl border border-secondary/20 hover:border-primary-container/30 transition-all group text-white">
+                        <span class="material-symbols-outlined text-primary-container text-4xl mb-6">diversity_3</span>
+                        <h3 class="font-title-md text-title-md mb-3">Community</h3>
+                        <p class="text-gray-400 font-body-md">Building friendships and teamwork beyond the pitch.</p>
+                    </div>
+                    <div
+                        class="p-8 bg-surface-container-lowest rounded-xl border border-secondary/20 hover:border-primary-container/30 transition-all group text-white">
+                        <span class="material-symbols-outlined text-primary-container text-4xl mb-6">emoji_events</span>
+                        <h3 class="font-title-md text-title-md mb-3">Pathways</h3>
+                        <p class="text-gray-400 font-body-md">Direct links to professional clubs and scouting networks.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Programs Section -->
+        <section class="bg-surface-container-low py-xl pitch-grid" id="programs">
+            <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-xl">
+                    <h2 class="font-display-lg text-headline-lg md:text-display-lg mb-4">Specialized Programs</h2>
+                    <p class="text-on-surface-variant max-w-xl mx-auto">Age-specific curriculum designed to master the
+                        fundamentals and develop advanced tactical awareness.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+                    <!-- Program 1 -->
+                    <div
+                        class="bg-surface-container-high rounded-xl overflow-hidden border border-outline-variant/20 hover:scale-[1.02] transition-transform duration-300">
+                        <div class="h-48 overflow-hidden relative">
+                            <div class="w-full h-full bg-cover bg-center"
+                                data-alt="A dynamic action shot of young children in bright red football jerseys practicing basic ball control and dribbling drills on a lush green artificial turf under clear bright skies, embodying energetic youth football training."
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCSx1IDeJgQo1Olmz7ZNcQqUGYjlOTNIVignWlIBUyEuokN8FdqH6TUZV9JTYYr-ExzTQLElR8Cu9l5bYWT9IdLQz2O34wbTrn1oK-e1eMB2TkfDYgWdVpRM12IZIIXPjiPePLvpyG8-Dt01qh0pz0537IK74xnKFLuWGti0KcaS8wYt7YjIMRktwLTb0zOAqnSdT5vOQCfmbJsN_-3TM0vUyhvoWSOdeIjqi32c1YPLaeLoEBKS8VlvwYu2SVyynTS1qLm3e6_Ico')">
+                            </div>
+                            <div
+                                class="absolute top-4 left-4 bg-primary-container text-white font-label-sm text-label-sm px-4 py-1 rounded-full uppercase">
+                                U6 - Little Stars</div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-title-md text-title-md mb-4">Foundation Skills</h3>
+                            <p class="text-on-surface-variant mb-6">Introduction to motor skills, basic dribbling, and
+                                the joy of the game.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary font-bold">120 EGP/mo</span>
+                                <button
+                                    class="text-primary-container font-label-sm text-label-sm flex items-center group">
+                                    LEARN MORE <span
+                                        class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Program 2 -->
+                    <div
+                        class="bg-surface-container-high rounded-xl overflow-hidden border border-outline-variant/20 hover:scale-[1.02] transition-transform duration-300">
+                        <div class="h-48 overflow-hidden relative">
+                            <div class="w-full h-full bg-cover bg-center"
+                                data-alt="Competitive youth football players aged 10 to 12 wearing black and red academy uniforms practicing intense tactical positioning drills during an evening training session under stadium floodlights, creating a professional atmosphere."
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5ct5LRQX_2joSI51duWtfLD09U_zn-xDxlpojk3QN5yfH2h_XMLbq-sD5s4-tCYkcjSXhCXUydZS9UHjYtmnrff1mJM8V4dwyVFCopcCRriYdkIWn1NL5DDongv7Kdur8vDujjv1uPUk9WWwtFL_KoI5f6BNEdY0jd1eyikZeKAjJEbHGGCbGhmEeblrKc145Jv3X29iEvQzK_8Abj5Igm2iI3eF8wwv9Y-73PgBd4_d_Fb_W9jBuza7NIYmdJqDSxIBIn_wDc8E')">
+                            </div>
+                            <div
+                                class="absolute top-4 left-4 bg-primary-container text-white font-label-sm text-label-sm px-4 py-1 rounded-full uppercase">
+                                U10 - Rising Talent</div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-title-md text-title-md mb-4">Technical Mastery</h3>
+                            <p class="text-on-surface-variant mb-6">Focusing on ball control, passing accuracy, and 1v1
+                                tactical scenarios.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary font-bold">150 EGP/mo</span>
+                                <button
+                                    class="text-primary-container font-label-sm text-label-sm flex items-center group">
+                                    LEARN MORE <span
+                                        class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Program 3 -->
+                    <div
+                        class="bg-surface-container-high rounded-xl overflow-hidden border border-outline-variant/20 hover:scale-[1.02] transition-transform duration-300">
+                        <div class="h-48 overflow-hidden relative">
+                            <div class="w-full h-full bg-cover bg-center"
+                                data-alt="A focused group of teenagers in professional sports gear listening to a head coach in a high-intensity football academy setting. The background features a modern sports complex with red and black branding elements under dramatic evening lighting."
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAfVzydA9-FBfadzOq3paPw2gsGyU7I02VbAQwiNHf8toCIeFrJvB-HQsqClSICVAuAV85gbHynKlSNKLrPyKHBlILWhTYUdRWtB7gmqVoqdUyIJ8t55uyZxqnWQLekRQ3tii_4zlJlM_Bg-uPeKgS9N9XH84gC5vHk39V-oyUSuTehFIuRuyjUIkVNO_eBFq69VO50zC0B0hiqldrgpw3e_VB1QL1AIBNcOIorkDhqBhYplohP-yXk7Oa-xlVWZCkCk2ktInTb-uE')">
+                            </div>
+                            <div
+                                class="absolute top-4 left-4 bg-primary-container text-white font-label-sm text-label-sm px-4 py-1 rounded-full uppercase">
+                                U14 - Pro Path</div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-title-md text-title-md mb-4">Tactical Awareness</h3>
+                            <p class="text-on-surface-variant mb-6">High-intensity training focusing on game
+                                intelligence, positioning, and stamina.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary font-bold">180 EGP/mo</span>
+                                <button
+                                    class="text-primary-container font-label-sm text-label-sm flex items-center group">
+                                    LEARN MORE <span
+                                        class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Player Progress Dashboard Preview (CRITICAL) -->
+        <section class="py-xl bg-background overflow-hidden relative" id="progress">
+            <div class="absolute top-0 left-0 w-full h-full pitch-grid opacity-20 pointer-events-none"></div>
+            <div class="container mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
+                <div class="text-center mb-xl">
+                    <span
+                        class="text-primary-container font-bold font-label-sm text-label-sm uppercase tracking-widest block mb-4">Innovation
+                        for Parents</span>
+                    <h2 class="font-display-lg text-headline-lg md:text-display-lg mb-4">Monitor Every Touch &amp;
+                        Tackle</h2>
+                    <p class="text-on-surface-variant max-w-2xl mx-auto">Our custom-built parent portal gives you deep
+                        insights into your child's growth, attendance, and technical milestones.</p>
+                </div>
+                <!-- Mockup App UI -->
+                <div
+                    class="max-w-6xl mx-auto bg-[#1e2020] rounded-xl border border-outline-variant/30 shadow-2xl overflow-hidden glass-card">
+                    <!-- Dash Header -->
+                    <div
+                        class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-highest/20">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-primary-container/20 border border-primary-container/50 flex items-center justify-center overflow-hidden">
+                                <img class="w-full h-full object-cover"
+                                    data-alt="A portrait of a young boy in a football jersey with a determined look, representing a student player in a high-quality sports academy profile photo."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVAM_1v61nDdOw0muFgwGSwUIuxoaZaCorvD4mSQ-yB00q563wl5vjR07-KdNdCvmMqJCx--VBMAQ2dqowbf-aVlJHYLDwDI8BeMS20COi9-3Y-4Ch5k5bbQIJ7Xc2msARw2e7TFPsOCSYpTBeX0mA9MAwoJ6j_k56iMmvuQ8e0VAehFPWHHjE4zY7CKB9IBgOskKVc9XKqpqDgpK9IKZyxwyohbD1YQQo92S61QpmLQWG34Qekc8H-9A-mp44qCQMF2NqnaJ9mG8" />
+                            </div>
+                            <div>
+                                <h4 class="font-title-md text-title-md leading-none">Zaid Ahmed</h4>
+                                <span class="text-label-sm font-label-sm text-on-surface-variant uppercase">U10 - Rising
+                                    Talent</span>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex gap-4">
+                            <span
+                                class="material-symbols-outlined text-on-surface-variant cursor-pointer">notifications</span>
+                            <span
+                                class="material-symbols-outlined text-on-surface-variant cursor-pointer">settings</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-px bg-outline-variant/20">
+                        <!-- Left Sidebar/Stats -->
+                        <div class="md:col-span-3 p-6 space-y-6 bg-surface-container-high/40">
+                            <div class="text-center">
+                                <div class="relative inline-block w-32 h-32 mb-4">
+                                    <svg class="circular-chart" viewbox="0 0 36 36">
+                                        <path class="circle-bg"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831">
+                                        </path>
+                                        <path class="circle stroke-primary-container"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            stroke-dasharray="85, 100"></path>
+                                        <text class="font-headline-lg text-[8px] fill-white text-center"
+                                            text-anchor="middle" x="18" y="20.35">85%</text>
+                                    </svg>
+                                </div>
+                                <h5 class="font-label-sm text-label-sm text-on-surface-variant uppercase">Skill Mastery
+                                </h5>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="bg-surface-container/60 p-4 rounded-lg">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-label-sm font-label-sm">Attendance</span>
+                                        <span class="text-primary text-label-sm font-bold">18/20</span>
+                                    </div>
+                                    <div class="h-1.5 w-full bg-background rounded-full overflow-hidden">
+                                        <div class="h-full bg-primary-container w-[90%] stadium-glow"></div>
+                                    </div>
+                                </div>
+                                <div class="bg-surface-container/60 p-4 rounded-lg">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-label-sm font-label-sm">Discipline</span>
+                                        <span class="text-primary text-label-sm font-bold">5.0</span>
+                                    </div>
+                                    <div class="h-1.5 w-full bg-background rounded-full overflow-hidden">
+                                        <div class="h-full bg-primary-container w-[100%]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Main Grid Area -->
+                        <div class="md:col-span-9 p-8 bg-surface-container-low/20">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <!-- Skill Breakdown -->
+                                <div class="space-y-6">
+                                    <h4 class="font-title-md text-title-md">Technical Skills</h4>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div
+                                            class="p-4 bg-background/50 rounded-xl border border-outline-variant/30 text-center">
+                                            <div class="text-primary-container mb-2">
+                                                <span class="material-symbols-outlined"
+                                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                                <span class="material-symbols-outlined"
+                                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                                <span class="material-symbols-outlined"
+                                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                                <span class="material-symbols-outlined"
+                                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                                <span class="material-symbols-outlined">star</span>
+                                            </div>
+                                            <span class="font-label-sm text-label-sm block uppercase">Passing
+                                                (4/5)</span>
+                                        </div>
+                                        <div
+                                            class="p-4 bg-background/50 rounded-xl border border-outline-variant/30 text-center">
+                                            <div class="text-primary-container mb-2">
+                                                <span class="material-symbols-outlined"
+                                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                                <span class="material-symbols-outlined"
+                                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                                <span class="material-symbols-outlined"
+                                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                                <span class="material-symbols-outlined"
+                                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                                <span class="material-symbols-outlined"
+                                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                            </div>
+                                            <span class="font-label-sm text-label-sm block uppercase">Dribbling
+                                                (5/5)</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="bg-surface-container-highest/30 p-6 rounded-xl border border-outline-variant/20">
+                                        <div class="flex items-center gap-3 mb-4">
+                                            <span class="material-symbols-outlined text-primary">analytics</span>
+                                            <h4 class="font-title-md text-title-md">Activity History</h4>
+                                        </div>
+                                        <div class="flex items-end gap-2 h-24">
+                                            <div class="flex-1 bg-primary-container/20 h-[60%] rounded-t-sm"></div>
+                                            <div class="flex-1 bg-primary-container/40 h-[80%] rounded-t-sm"></div>
+                                            <div class="flex-1 bg-primary-container h-full rounded-t-sm"></div>
+                                            <div class="flex-1 bg-primary-container/60 h-[40%] rounded-t-sm"></div>
+                                            <div class="flex-1 bg-primary-container/20 h-[70%] rounded-t-sm"></div>
+                                            <div class="flex-1 bg-primary-container/90 h-[90%] rounded-t-sm"></div>
+                                            <div class="flex-1 bg-primary-container/30 h-[50%] rounded-t-sm"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Coach's Note -->
+                                <div
+                                    class="bg-surface-container-high/60 p-6 rounded-xl border border-primary-container/30 border-l-4">
+                                    <div class="flex items-center justify-between mb-6">
+                                        <h4 class="font-title-md text-title-md">Coach's Monthly Note</h4>
+                                        <span class="text-xs opacity-50">Oct 24, 2023</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 mb-4">
+                                        <img class="w-8 h-8 rounded-full border border-primary-container"
+                                            data-alt="Professional profile photo of a charismatic football coach in official academy gear, set against an athletic facility background with soft lighting."
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcgTOD9khTIbpJTdvOw2ozshA4LiKzRaphUtix7Q-asT-NAYmG709KTybTReXXmg-vDwqvUDyjronkQsRNim5QP8hQbMl1i6-GX4RW-gmsOTokwI4NUGWyts0hoZ1CjD-Rzu9kxIaJCFv0Rp_cih-CB6v_uBkyFhtMu2Z0I0GQAfeQb4prcosOgieYfU5SuJ-SkztvFLbK4vHnzTaRfvIqFGFwh2Jg__GazRVhSMk0q_HuhSkEpMySLBlSggjFoWcKyV6CCTYhXJo" />
+                                        <span class="text-label-sm font-label-sm">Samir Mostafa</span>
+                                    </div>
+                                    <p class="text-on-surface-variant italic font-body-md text-sm leading-relaxed mb-6">
+                                        "Zaid has shown exceptional progress in his close-range ball control this month.
+                                        His confidence in 1v1 situations has doubled. We will focus on his defensive
+                                        positioning next week. Keep up the high energy!"
+                                    </p>
+                                    <button
+                                        class="w-full py-3 bg-primary-container/10 border border-primary-container/30 rounded-lg font-label-sm text-label-sm hover:bg-primary-container/20 transition-all">REPLY
+                                        TO COACH</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Coaches Section -->
+        <section class="py-xl bg-surface-container-low" id="coaches">
+            <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-xl">
+                    <h2 class="font-display-lg text-headline-lg md:text-display-lg mb-4">The Experts</h2>
+                    <p class="text-on-surface-variant max-w-xl mx-auto">Led by former professionals, our coaching staff
+                        is trained to nurture skill and character.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+                    <!-- Founder Card -->
+                    <div
+                        class="lg:col-span-2 flex flex-col md:flex-row bg-background rounded-xl overflow-hidden border border-primary-container/40">
+                        <div class="md:w-1/2 h-80 md:h-auto relative">
+                            <div id="captain-samir-photo" class="w-full h-full bg-cover bg-center"
+                                data-alt="A heroic and professional photo of Samir Mostafa, CEO and head coach, standing confidently on a football field in his signature academy apparel during golden hour, projecting leadership and passion."
+                                style="background-image: url('./image.png')"></div>
+                            <div
+                                class="absolute bottom-4 left-4 action-gradient text-white px-6 py-2 rounded-lg font-label-sm text-label-sm uppercase font-bold shadow-xl">
+                                Founder &amp; Head Coach</div>
+                        </div>
+                        <div class="md:w-1/2 p-8 flex flex-col justify-center">
+                            <h3 class="font-display-lg text-headline-lg mb-4">Samir Mostafa</h3>
+                            <p class="text-on-surface-variant mb-6 font-body-md">With over 15 years of professional
+                                coaching experience, Samir founded Black Academy to revolutionize youth development
+                                through data and discipline.</p>
+                            <div class="flex gap-4">
+                                <div
+                                    class="p-2 rounded-full border border-outline-variant/30 hover:text-primary transition-colors cursor-pointer">
+                                    <span class="material-symbols-outlined">link</span></div>
+                                <div
+                                    class="p-2 rounded-full border border-outline-variant/30 hover:text-primary transition-colors cursor-pointer">
+                                    <span class="material-symbols-outlined">mail</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Coach 2 -->
+                    <div class="bg-background rounded-xl overflow-hidden border border-outline-variant/20 group">
+                        <div class="h-64 relative overflow-hidden">
+                            <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500"
+                                data-alt="A portrait of a youthful and energetic football coach wearing a black coaching vest, holding a whistle and clipboard on a football pitch during training."
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBbnxTQPiyNpPxYLm4C1UUOicXU4dXxzGQRQYvlfM4I2StYfmpZpsugvr4yTeQ1px5jqOhZq0miayQkw-KSvUZC3EvvakKWoa3CxiYgEaM7WEIu8gaIXhv9nSIl7j-Rd54DEUONB12bIO398tsWzjWdLy5BjYXM89cOZ4GoS44R1o-jU3SLJeexgFmR8xcXswXstisx6kdbIqBrJ0Kz6r1pU5e7uH227FmGNBeuqD-OU-qe_IIJGC66r3WCq9phYUxyIATbnmKk_ns')">
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-title-md text-title-md">Ahmed Hassan</h4>
+                            <span class="text-label-sm font-label-sm text-primary uppercase">Technical Lead</span>
+                        </div>
+                    </div>
+                    <!-- Coach 3 -->
+                    <div class="bg-background rounded-xl overflow-hidden border border-outline-variant/20 group">
+                        <div class="h-64 relative overflow-hidden">
+                            <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500"
+                                data-alt="An action-oriented profile of a athletic trainer in sports gear demonstrating a specialized agility drill on a football field, under bright morning light."
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQQvsduq7nLoEfcHWRdv5_HF980U7eOPq23M8i_7Qi4Xo8rKuIsAwPt6VA1E7ELAVM7k6Gf9zjcjIKLQzUD8AOrnYvgvisxd0gXmQ6B4kzptGzS4C0r7YczhubN1X4jwSJyNwz1GET1VkqiFWgjS3UjUJybxoJwKNJMwnqlwBqDQv747ecrL5UkR7RkuSPGfR5fDgnHr_vcyhbrAXd4r8EBznlS1A3Edjpku_HQVSbhK8hNvaRPNoC09ZwygGLZvVsFLqEutJYHLI')">
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-title-md text-title-md">Sarah Williams</h4>
+                            <span class="text-label-sm font-label-sm text-primary uppercase">U10 Head Coach</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Gallery Section -->
+        <section class="py-xl" id="gallery">
+            <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
+                <h2 class="font-display-lg text-headline-lg mb-xl text-center">Inside the Academy</h2>
+                <div class="columns-1 md:columns-2 lg:columns-3 gap-md space-y-md">
+                    <div class="rounded-xl overflow-hidden break-inside-avoid">
+                        <img class="w-full hover:scale-105 transition-all duration-500"
+                            data-alt="Young football players in sharp red and black uniforms celebrating a goal on the pitch, high-fiving and smiling with pure joy, representing the team spirit at the academy."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAObU95JydE-R5ZBYngwDYhEf3-HVWRVw_-f6L7mkNLWfxFFt22tykfL7vhWt5D8ocYlf3sG1RjfP7uf5BtL2uSa_Hlw-MMP8EwpDjSsRHgekdsUSYiQ-wlRV9c8MWXMUDzOFTQbEsqmBCS4BA-eA6lGXc2vzq-OAsLcuiwrDsKwhbfxJ0Ku805Ku1QL7bpuGPrYPUtXgSqN1Bqk0mAJjt0Td6NwNk56pZX_8LjZ2YSKe30G96zYyisJf-a7unJbavO8-otxwozATE" />
+                    </div>
+                    <div class="rounded-xl overflow-hidden break-inside-avoid">
+                        <img class="w-full hover:scale-105 transition-all duration-500"
+                            data-alt="A cinematic wide shot of a state-of-the-art training facility with multiple football pitches at dusk, brilliantly lit by powerful floodlights, reflecting the professional standards of the academy."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBF_XH3DoLBvoW_qKViVJ8iIVqDHbYhm2i9RYXVsoJd0UwVLd2F1nW1jtsosVbIdbRfaG4Qw3oVbHBIAm9TZVN7eGhzVNUvQb0LZQsjXu0x_fsqygjYk4kZBLZaHQQaEWtHw8JQGBDoyjHH4wmN0KkOs2aQ0shFHJnnTpVhXo2Nl-P_YzFEdWZaWSd7hvrYzJSswPeqB2WVFJA5dTRlcdWVa3grAEWcZpZSXYja2VUDYLegjnQUZYUrBnFO_ROrvH4xRMTG0Kg5rP8" />
+                    </div>
+                    <div class="rounded-xl overflow-hidden break-inside-avoid">
+                        <img class="w-full hover:scale-105 transition-all duration-500"
+                            data-alt="A close-up shot of professional football equipment including cones, speed ladders, and black and white footballs neatly arranged on a training turf for an upcoming session."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnwnjG7iQoTkkCLVI646L1QISb8kUVF1_8ACJZ6v7VT0Mb7x7LhEgFqgS7PkUXLS7uVOnqdSSMxIi6owst8_1EODFu1PoxCjz71PVNAwLqRWYcpl5u9PdrFVBJWXKLn5U8E8ytocaQIVnQzhWOjnTCf5Ygq-Dn5CWh8boodSoJLWsOAEQ0mnKhA0MbFTpHan69XnBmubSxkaMYuv1-q6iE2fSeDrHwtqDrVewwxy6QOXA7pFgJkWsztg-KvhW7Ikpmn_vn1rGmG2s" />
+                    </div>
+                    <div class="rounded-xl overflow-hidden break-inside-avoid">
+                        <img class="w-full hover:scale-105 transition-all duration-500"
+                            data-alt="A young student athlete focused intensely while dribbling through a series of red agility cones during a skill mastery session in the academy."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGQW9qfjjXkrjftvp5EVv0_MdV01s2xkIJK3bsgZ1X_oU0nZsLgYl2riZc2WLuZSIsXH4l-0vw42HuK8Y9ReAIoLFbap5cF4wlsxUE0gAf1pZouPSS_r6hF6qd_DRDkLAkHlhqDWL4zVuqdJrjauDooSEXfQx0eHmkwukTDvNu_o7S4wYfzmDH3EOGBDWm895YzDxLmAXPUOhL3wwbhhHsglj8CwiZKtQ2OGVDrfiY9KEgY6RMt8F7qPEQNH8TU9tFCf7YgqulwoY" />
+                    </div>
+                    <div class="rounded-xl overflow-hidden break-inside-avoid">
+                        <img class="w-full hover:scale-105 transition-all duration-500"
+                            data-alt="A group of parents watching their children train from a comfortable viewing area, showing the community and family-friendly atmosphere of the sports complex."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtg3KJOUTnbx64YSROL7RfrSQtUk0xKw3teGOqZE7Q4I8ZN_958oxtjfQtjLwfd9xV20guYSNTg31Miw6fekGHcPgWVE9Fw74LQxlCg2W1lTrpiSeyJiDrrbhGw1Oz4F0rbX5zgtwaQlijQdjToF0oNp-5MnAJW2RWr1gwveanB3eSyeNbHzJX_Lv0ADEPosrEyn3MT7ZQHHs0udnZ8z1F00plEz2NSQAwTGlpoIN2zPbEVInXFsyhtms3mGaelaiTQzflalR7rOQ" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Final CTA -->
+        <section class="py-xl relative overflow-hidden asymmetric-skew bg-primary-container text-on-primary-container">
+            <div class="container mx-auto px-margin-mobile md:px-margin-desktop relative z-10 text-center py-20">
+                <h2 class="font-display-lg text-headline-lg md:text-display-lg mb-8 max-w-3xl mx-auto">Ready to start
+                    your child's football journey?</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-md">
+                    <button
+                        class="bg-background text-on-background px-12 py-5 rounded-full font-headline-lg text-xl hover:shadow-2xl transition-all flex items-center gap-4">
+                        <span class="material-symbols-outlined">whatshot</span>
+                        Chat with us
+                    </button>
+                    <button
+                        class="border-2 border-white text-white px-12 py-5 rounded-full font-headline-lg text-xl hover:bg-white hover:text-primary-container transition-all">
+                        Register Interest
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- Contact Section -->
+        <section class="py-xl" id="contact">
+            <div class="container mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-xl">
+                <div>
+                    <h2 class="font-display-lg text-headline-lg mb-6">Get in Touch</h2>
+                    <p class="text-on-surface-variant text-body-lg mb-10">Have questions about our programs or technical
+                        dashboard? We're here to help you make the best choice for your athlete.</p>
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">location_on</span>
+                            </div>
+                            <div>
+                                <h4 class="font-title-md text-title-md">Academy Ground</h4>
+                                <p class="text-on-surface-variant">Cairo Olympic Complex, Maadi, Cairo</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">phone</span>
+                            </div>
+                            <div>
+                                <h4 class="font-title-md text-title-md">Phone Support</h4>
+                                <p class="text-on-surface-variant">+20 123 456 7890</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary-container transition-all"
+                            href="#">FB</a>
+                        <a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary-container transition-all"
+                            href="#">IG</a>
+                        <a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary-container transition-all"
+                            href="#">YT</a>
+                    </div>
+                </div>
+                <div class="bg-surface-container-low p-8 rounded-xl border border-outline-variant/30">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label
+                                    class="text-label-sm font-label-sm uppercase tracking-widest text-on-surface-variant ml-1">Parent
+                                    Name</label>
+                                <input
+                                    class="w-full bg-background border-none rounded-xl p-4 focus:ring-2 focus:ring-primary-container transition-all"
+                                    type="text" />
+                            </div>
+                            <div class="space-y-2">
+                                <label
+                                    class="text-label-sm font-label-sm uppercase tracking-widest text-on-surface-variant ml-1">Child's
+                                    Age</label>
+                                <input
+                                    class="w-full bg-background border-none rounded-xl p-4 focus:ring-2 focus:ring-primary-container transition-all"
+                                    type="text" />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label
+                                class="text-label-sm font-label-sm uppercase tracking-widest text-on-surface-variant ml-1">Email
+                                Address</label>
+                            <input
+                                class="w-full bg-background border-none rounded-xl p-4 focus:ring-2 focus:ring-primary-container transition-all"
+                                type="email" />
+                        </div>
+                        <div class="space-y-2">
+                            <label
+                                class="text-label-sm font-label-sm uppercase tracking-widest text-on-surface-variant ml-1">Message</label>
+                            <textarea
+                                class="w-full bg-background border-none rounded-xl p-4 focus:ring-2 focus:ring-primary-container transition-all"
+                                rows="4"></textarea>
+                        </div>
+                        <button
+                            class="w-full action-gradient text-white py-4 rounded-xl font-headline-lg text-lg uppercase tracking-widest shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-all">Send
+                            Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="bg-surface-container-lowest dark:bg-surface-container-lowest w-full py-lg mt-xl border-t-4 border-primary flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop gap-lg">
+        <div class="flex flex-col items-center md:items-start gap-4">
+            <div class="font-headline-lg-mobile text-on-background dark:text-on-background flex items-center gap-3">
+                <img alt="Logo" class="h-8 w-auto"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUVcnc-v6HDM9xb_Ru_D0qHVrax5tMonnNe8_DXYcMg-Q8IWIAkg8PrLtpwNAM7gQEwinH9IVLoK8TiZCtbMfm3nQxILF6zD6B84uQAJnKMXj6i0M2ZwKheu_bII5NLmMRTBEoeh5_o3RgYY6O8CBdR4pYZrBONqpUKOipnxRdzDYSbcrpA2H-vGuff_NXSVcrFbR4ZrcYJXBU9IZaqSCAFMOiMLJCL3z_22zrK_aAeLplBRECxGahOGa2_gh6ZdvUFOw1st6cbCk" />
+                <span>BLACK ACADEMY</span>
+            </div>
+            <p class="font-body-md text-body-md text-on-surface-variant text-center md:text-left">Copyright 2021 Black
+                Academy. All Rights Reserved.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-md">
+            <a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors underline"
+                href="#">Privacy Policy</a>
+            <a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors underline"
+                href="#">Terms of Service</a>
+            <a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors underline"
+                href="#">Coaching Staff</a>
+            <a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors underline"
+                href="#">Sitemap</a>
+        </div>
+    </footer>
+    <!-- Mobile Navigation Shell -->
+    <nav
+        class="fixed bottom-0 left-0 w-full md:hidden flex justify-around items-center px-4 py-2 pb-safe bg-surface-container-highest dark:bg-surface-container-highest z-50 rounded-t-xl border-t border-primary/20 shadow-[0_-4px_12px_rgba(230,33,23,0.15)]">
+        <a class="flex flex-col items-center justify-center text-primary font-bold" href="#">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-label-sm text-label-sm">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant" href="#programs">
+            <span class="material-symbols-outlined">sports_soccer</span>
+            <span class="font-label-sm text-label-sm">Programs</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant" href="#progress">
+            <span class="material-symbols-outlined">analytics</span>
+            <span class="font-label-sm text-label-sm">Progress</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-label-sm text-label-sm">Login</span>
+        </a>
+    </nav>
+    <script>
+        // Simple micro-interaction for circular progress
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const circles = entry.target.querySelectorAll('.circle');
+                        circles.forEach(c => c.style.animation = 'none');
+                        void entry.target.offsetWidth; // Trigger reflow
+                        circles.forEach(c => c.style.animation = 'progress 1.5s ease-out forwards');
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const dash = document.querySelector('#progress');
+            if (dash) observer.observe(dash);
+        });
+    </script>
+</body>
+
+</html>
